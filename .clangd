@@ -1,0 +1,10 @@
+CompileFlags:
+  CompilationDatabase: build
+---
+If:
+  PathMatch: ['src/web/.*', 'src/web_main\.cpp']
+CompileFlags:
+  CompilationDatabase: build-web
+  Remove: ['--use-port=*']
+  Compiler: /Users/thiago/emsdk/upstream/bin/clang++
+  Add: ["-target", "wasm32-unknown-emscripten", "-fignore-exceptions", "--sysroot=/Users/thiago/emsdk/upstream/emscripten/cache/sysroot", "-DEMSCRIPTEN", "-isystem", "/Users/thiago/emsdk/upstream/emscripten/cache/ports/emdawnwebgpu/emdawnwebgpu_pkg/webgpu/include", "-isystem", "/Users/thiago/emsdk/upstream/emscripten/cache/ports/emdawnwebgpu/emdawnwebgpu_pkg/webgpu_cpp/include", "-Xclang", "-iwithsysroot/include/fakesdl", "-Xclang", "-iwithsysroot/include/compat", "-I/Users/thiago/haggis/src"]
